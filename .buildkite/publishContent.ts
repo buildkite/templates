@@ -1,3 +1,4 @@
+import { assertPublicationRequested } from "./lib/publication-policy.ts";
 import "dotenv/config";
 import { buildClient } from "@datocms/cma-client-node";
 import { globSync } from "glob";
@@ -12,6 +13,8 @@ import {
 } from "datocms-html-to-structured-text";
 
 const TEMPLATE_ID = "MQloN7VRQQujFdHe_xCcUA";
+
+assertPublicationRequested(process.env);
 
 const client = buildClient({ apiToken: process.env.DATO_API_TOKEN ?? "" });
 
