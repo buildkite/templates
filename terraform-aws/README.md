@@ -4,14 +4,14 @@ description: Build, change, and destroy AWS infrastructure using Terraform.
 author: "Buildkite"
 use_cases: ["IaC", "CI", "CD"]
 languages: ["Terraform"]
-platforms: ["AWS"]
+platforms: ["AWS", "Docker"]
 tools: ["Terraform"]
 primary_emojis: [":terraform:", ":aws-logo:"]
 ---
 
 # CI/CD for AWS infrastructure using Terraform
 
-This template gives you a continuous integration (CI) pipeline for building, changing, and destroying AWS infrastructure using Terraform.
+This template gives you a continuous integration and deployment (CI/CD) pipeline for building, changing, and destroying AWS infrastructure using Terraform.
 
 At a glance:
 

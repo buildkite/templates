@@ -3,7 +3,7 @@ title: CI for Swift
 description: Build, lint, and test a Swift project using SwiftLint and XCTest.
 author: Buildkite
 languages: ["Swift"]
-use_cases: ["CI", "Mobile", "Web"]
+use_cases: ["CI", "Mobile"]
 platforms: ["Docker", "macOS", "iOS"]
 tools: ["SwiftLint"]
 primary_emojis: [":swift:"]

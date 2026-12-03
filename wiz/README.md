@@ -1,6 +1,6 @@
 ---
 title: Scan for vulnerabilities using Wiz
-description: Scan your infrastructure-as-code CloudFormation stacks or Docker images for security vulnerabilities using Wiz.
+description: Scan a project directory for security vulnerabilities using Wiz.
 author: Buildkite
 use_cases: ["Security", "CI"]
 tools: ["Wiz"]

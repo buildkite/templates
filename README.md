@@ -1,13 +1,13 @@
 # Buildkite Pipeline templates
 
 ![](docker-pipeline.png)
-_[Docker pipeline template](https://buildkite.com/pipelines/templates/iac/terraform-docker)_
+_[Docker pipeline template](https://buildkite.com/platform/pipelines/templates/iac/terraform-docker/)_
 
-A collection of templates to help you get started quickly with [Buildkite Pipelines](https://buildkite.com/pipelines), available to view in the [Buildkite template gallery](https://buildkite.com/pipelines/templates).
+A collection of templates to help you get started quickly with [Buildkite Pipelines](https://buildkite.com/platform/pipelines/), available to view in the [Buildkite template gallery](https://buildkite.com/platform/pipelines/templates/).
 
 ## What are they?
 
-Each template is a Buildkite pipeline performing a specific task using typical technologies and programming languages. For example, the [Ruby CI template](https://buildkite.com/pipelines/templates/ci/ruby-ci) is an example of doing continuous integration (CI) in Ruby using Rubocop and Rspec.
+Each template is a Buildkite pipeline performing a specific task using typical technologies and programming languages. For example, the [Ruby CI template](https://buildkite.com/platform/pipelines/templates/ci/ruby-ci/) is an example of doing continuous integration (CI) in Ruby using Rubocop and Rspec.
 
 ## How do they work?
 

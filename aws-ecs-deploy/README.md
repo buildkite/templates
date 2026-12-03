@@ -3,7 +3,7 @@ title: CI/CD for AWS ECS
 description: Build and push a Docker image to AWS ECR and trigger an AWS ECS deployment.
 author: Buildkite
 use_cases: ["CD", "CI"]
-platforms: ["AWS"]
+platforms: ["AWS", "Docker"]
 languages: []
 tools: []
 primary_emojis: [":aws-logo:", ":ecs:"]
@@ -11,7 +11,7 @@ primary_emojis: [":aws-logo:", ":ecs:"]
 
 # CI/CD for AWS ECS
 
-This templates gives you a continuous deployment (CD) pipeline that builds and deploys the latest version of an AWS ECR hosted Docker image to AWS ECS.
+This template gives you a continuous deployment (CD) pipeline that builds and deploys the latest version of an AWS ECR hosted Docker image to AWS ECS.
 
 At a glance:
 

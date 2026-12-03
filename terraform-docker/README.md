@@ -11,7 +11,7 @@ primary_emojis: [":terraform:", ":docker:"]
 
 # CI/CD for Docker infrastructure using Terraform
 
-This template gives you a continuous integration (CI) pipeline for building, changing, and destroying Docker infrastructure using Terraform.
+This template gives you a continuous integration and deployment (CI/CD) pipeline for building, changing, and destroying Docker infrastructure using Terraform.
 
 At a glance:
 

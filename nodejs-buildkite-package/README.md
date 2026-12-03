@@ -5,7 +5,7 @@ author: "Buildkite"
 languages: ["JavaScript"]
 use_cases: ["Packages", "CI"]
 tools: ["npm"]
-platforms: []
+platforms: ["Docker"]
 primary_emojis: [":nodejs:", ":buildkite:"]
 ---
 

@@ -4,14 +4,14 @@ description: Build, test, and deploy a Next.js application to a Vercel productio
 author: Buildkite
 languages: ["JavaScript"]
 use_cases: ["CD", "Web"]
-platforms: ["Vercel"]
+platforms: ["Vercel", "Docker"]
 tools: ["Next.js"]
 primary_emojis: [":vercel:"]
 ---
 
 # CI/CD for Vercel
 
-This templates gives you a continuous deployment (CD) pipeline that builds, tests, and deploys a Next.js application to Vercel.
+This template gives you a continuous deployment (CD) pipeline that builds, tests, and deploys a Next.js application to Vercel.
 
 At a glance:
 

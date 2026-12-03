@@ -5,7 +5,7 @@ author: Buildkite
 languages: ["PHP"]
 use_cases: ["CI"]
 tools: ["composer", "phpunit"]
-platforms: []
+platforms: ["Docker"]
 primary_emojis: [":php:"]
 ---
 
