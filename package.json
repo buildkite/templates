@@ -18,8 +18,9 @@
   "scripts": {
     "validatePipeline": "tsx .buildkite/validatePipeline.ts",
     "validateContent": "tsx .buildkite/validateContent.ts",
-    "publishContent": "tsx .buildkite/publishContent.ts",
-    "publishCategories": "tsx .buildkite/publishCategories.ts",
-    "captureScreenshots": "tsx .buildkite/captureScreenshots.ts"
+    "publishContent": "tsx .buildkite/publish.ts templates",
+    "publishCategories": "tsx .buildkite/publish.ts categories",
+    "captureScreenshots": "tsx .buildkite/captureScreenshots.ts",
+    "test": "tsx --test .buildkite/*.test.ts"
   }
 }

@@ -32,6 +32,12 @@ steps:
               image: "node:21-alpine"
               environment:
                 - DATO_API_TOKEN
+                - BUILDKITE_BRANCH
+                - PUBLISH_TEMPLATES
+
+      - label: ":test_tube: Test publication safety"
+        command: npm test
+        plugins: *node
 
       - label: ":markdown: Validate content"
         command: npm run validateContent
@@ -39,7 +45,7 @@ steps:
 
   - group: "Generate images"
     key: "generate_images"
-    if: build.branch == "main"
+    if: build.branch == "main" && build.env("PUBLISH_TEMPLATES") == "true"
     steps:
       - label: ":puppeteer: Capture screenshots"
         key: "screenshots"
@@ -66,7 +72,7 @@ steps:
   - group: "Publish"
     key: "publish"
     depends_on: ["validate", "generate_images"]
-    if: build.branch == "main"
+    if: build.branch == "main" && build.env("PUBLISH_TEMPLATES") == "true"
     steps:
       - label: ":datocms: Publish templates"
         command: npm run publishContent
@@ -84,6 +90,8 @@ steps:
               image: "node:21-alpine"
               environment:
                 - DATO_API_TOKEN
+                - BUILDKITE_BRANCH
+                - PUBLISH_TEMPLATES
           - artifacts#v1.9.3:
               download: "node_modules"
               compressed: node_modules.tgz
@@ -97,7 +105,7 @@ steps:
   - trigger: "marketing-website"
     depends_on: "publish"
     soft_fail: true
-    if: build.branch == "main"
+    if: build.branch == "main" && build.env("PUBLISH_TEMPLATES") == "true"
     label: ":buildkite: Trigger marketing site build"
     build:
       message: "Triggered by buildkite/templates"

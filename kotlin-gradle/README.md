@@ -3,8 +3,8 @@ title: CI for Kotlin with Gradle
 description: Build and test a Kotlin application with Gradle.
 author: Buildkite
 languages: ["Kotlin"]
-use_cases: ["CI", "Web", "Mobile"]
-platforms: ["Docker", "Android", "iOS"]
+use_cases: ["CI", "Mobile"]
+platforms: ["Docker", "Android"]
 tools: ["Gradle"]
 primary_emojis: [":kotlin:", ":gradle:"]
 ---

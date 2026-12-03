@@ -1,9 +1,9 @@
 ---
 title: Scan image using AWS ECR
-description: Build, push, a scan a Docker image for security   vulnerabilities using AWS ECR.
+description: Build, push, and scan a Docker image for security vulnerabilities using AWS ECR.
 author: Buildkite
 use_cases: ["Security", "CI"]
-platforms: ["AWS"]
+platforms: ["AWS", "Docker"]
 languages: []
 tools: ["Docker"]
 primary_emojis: [":aws-logo:", ":ecr:"]
@@ -11,7 +11,7 @@ primary_emojis: [":aws-logo:", ":ecr:"]
 
 # Scan image using AWS ECR
 
-This templates gives you a continuous deployment (CI) pipeline that builds and pushes a Docker image to AWS ECR for image security scanning.
+This template gives you a continuous integration (CI) pipeline that builds and pushes a Docker image to AWS ECR for image security scanning.
 
 At a glance:
 

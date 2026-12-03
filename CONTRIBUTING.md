@@ -34,14 +34,32 @@ An example project with relevant boilerplate code to test the pipeline definitio
 
 # Publication on Buildkite.com
 
-The templates defined in this repository are ingested into DatoCMS on merge.
+Merges validate template YAML, README metadata and publication safety. They do
+not automatically replace published DatoCMS content. Full publication (including
+images and category updates) requires an explicitly requested build of `main`
+with `PUBLISH_TEMPLATES=true`. The same guard protects the npm publication
+commands, and feature branches cannot opt in.
+
+Before requesting that build, compare **all** source template payloads with the
+current CMS: the existing publisher replaces the full library, including
+executable pipeline YAML, and regenerates preview uploads. Review source/CMS
+drift and reconcile intentional CMS-only edits first. A green PR build validates
+source; it does not approve a full CMS overwrite. For a narrow copy correction,
+update the reviewed CMS field separately and mirror it in the README; a regular
+documentation merge then leaves published records unchanged.
+
+For CON-49/50, the Vercel typo and 11 prior category/copy corrections are already
+published. Merge this documentation sync normally, without the opt-in, so the
+CMS Bazel command `bazel build //src:bazel` is preserved even though its older
+source file still says `bazel build //...`.
 
 ```mermaid
 
 sequenceDiagram
-User->>templates: Merge new template pull request
-templates->>Buildkite: Trigger build on Buildkite
+User->>templates: Merge template pull request
+templates->>Buildkite: Validate source (no CMS publication)
+User->>Buildkite: Request reviewed main build with PUBLISH_TEMPLATES=true
 Buildkite->>DatoCMS: Parse and publish templates to DatoCMS
-User->>site: Visit buildkite.com/templates
+User->>site: Visit buildkite.com/platform/pipelines/templates/
 site->>DatoCMS: Fetch templates from DatoCMS
 ```
