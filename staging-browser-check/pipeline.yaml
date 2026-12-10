@@ -1,0 +1,11 @@
+steps:
+  - label: "Check the staging page in Chrome"
+    key: "staging-check"
+    command: "true"
+    secrets:
+      - STATICBOX_API_KEY
+    plugins:
+      - staticbox-co/staticbox-staging-check#1d7764c79537d8dbfcb98aadd65912f2a7161afc:
+          allowed-host: staticbox.co
+          page-url: https://staticbox.co/staging/demo
+          expected-text: "Staging example"
