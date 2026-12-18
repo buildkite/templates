@@ -7,7 +7,7 @@ steps:
           upload: "node_modules"
           compressed: node_modules.tgz
       - docker#v5.9.0:
-          image: "node:20.11"
+          image: "node:24"
 
   - label: ":eslint: Run ESLint"
     command: "npx eslint"
@@ -17,7 +17,7 @@ steps:
           download: "node_modules"
           compressed: node_modules.tgz
       - docker#v5.9.0:
-          image: "node:20.11"
+          image: "node:24"
 
   - label: ":jest: Run unit tests"
     depends_on: "deps"
@@ -27,7 +27,7 @@ steps:
           download: "node_modules"
           compressed: node_modules.tgz
       - docker#v5.9.0:
-          image: "node:20.11"
+          image: "node:24"
 
   - label: ":cypress: Run cypress tests"
     depends_on: "deps"
@@ -37,7 +37,7 @@ steps:
       - npx cypress run
     plugins:
       - docker#v5.9.0:
-          image: cypress/browsers:node18.12.0-chrome106-ff106
+          image: cypress/browsers:node-24.22.1-chrome-156.0.8078.73-1-ff-159.0-edge-156.0.4314.50-1
           options: --user 1001
           volumes:
             - /workdir/node_modules
