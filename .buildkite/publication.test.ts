@@ -44,13 +44,7 @@ test("normal npm publication commands make no requests that could overwrite live
       const args = pkg.scripts[script].split(" ");
       const result = spawnSync(
         process.execPath,
-        [
-          "--import",
-          resolve("node_modules/tsx/dist/loader.mjs"),
-          "--import",
-          trap,
-          ...args.slice(1)
-        ],
+        ["--import", trap, ...args.slice(1)],
         {
           cwd: resolve("."),
           encoding: "utf8",

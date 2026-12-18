@@ -5,22 +5,20 @@
     "chalk": "^5.3.0",
     "datocms-html-to-structured-text": "^3.0.0",
     "dotenv": "^16.4.5",
-    "glob": "^15.0.8",
     "jsonschema": "^1.4.1",
     "mdast-util-from-markdown": "^2.0.0",
     "mdast-util-to-hast": "^13.1.0",
     "puppeteer": "26.3.0",
     "to-vfile": "^8.0.0",
-    "tsx": "^4.7.2",
     "vfile-matter": "^5.0.0",
     "yaml": "^2.4.1"
   },
   "scripts": {
-    "validatePipeline": "tsx .buildkite/validatePipeline.ts",
-    "validateContent": "tsx .buildkite/validateContent.ts",
-    "publishContent": "tsx .buildkite/publish.ts templates",
-    "publishCategories": "tsx .buildkite/publish.ts categories",
-    "captureScreenshots": "tsx .buildkite/captureScreenshots.ts",
-    "test": "tsx --test .buildkite/*.test.ts"
+    "validatePipeline": "node .buildkite/validatePipeline.ts",
+    "validateContent": "node .buildkite/validateContent.ts",
+    "publishContent": "node .buildkite/publish.ts templates",
+    "publishCategories": "node .buildkite/publish.ts categories",
+    "captureScreenshots": "node .buildkite/captureScreenshots.ts",
+    "test": "node --test .buildkite/*.test.ts"
   }
 }

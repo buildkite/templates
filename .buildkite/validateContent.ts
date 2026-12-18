@@ -1,5 +1,5 @@
 import chalk from "chalk";
-import { globSync } from "glob";
+import { globSync } from "node:fs";
 import { parseTemplate } from "./lib/parseTemplate.ts";
 import { dirname, join } from "path";
 

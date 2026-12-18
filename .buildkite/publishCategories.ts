@@ -1,7 +1,7 @@
 import { assertPublicationRequested } from "./lib/publication-policy.ts";
 import "dotenv/config";
 import { buildClient } from "@datocms/cma-client-node";
-import { globSync } from "glob";
+import { globSync } from "node:fs";
 import { parseTemplate } from "./lib/parseTemplate.ts";
 import { join, dirname } from "path";
 import { slugify } from "./lib/slugify.ts";
