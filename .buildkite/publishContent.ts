@@ -1,14 +1,14 @@
 import { assertPublicationRequested } from "./lib/publication-policy.ts";
 import "dotenv/config";
 import { buildClient } from "@datocms/cma-client-node";
-import { globSync } from "glob";
-import { parseTemplate, Template } from "./lib/parseTemplate.ts";
+import { globSync } from "node:fs";
+import { parseTemplate, type Template } from "./lib/parseTemplate.ts";
 import chalk from "chalk";
 import { join, dirname } from "path";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { toHast } from "mdast-util-to-hast";
 import {
-  HastRootNode,
+  type HastRootNode,
   hastToStructuredText,
 } from "datocms-html-to-structured-text";
 

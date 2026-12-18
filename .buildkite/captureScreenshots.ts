@@ -1,7 +1,6 @@
 import puppeteer from "puppeteer";
 import { dirname } from "path";
-import { globSync } from "glob";
-import { mkdirSync } from "fs";
+import { globSync, mkdirSync } from "node:fs";
 
 try {
   mkdirSync("screenshots");

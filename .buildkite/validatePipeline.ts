@@ -1,8 +1,7 @@
 import { parse, stringify } from "yaml";
 import { Validator } from "jsonschema";
-import { globSync } from "glob";
 import chalk from "chalk";
-import fs from "fs";
+import fs from "node:fs";
 import isValidEmoji from "./lib/isValidEmoji.ts";
 
 // Fetch the current pipeline configuration schema
@@ -14,11 +13,11 @@ const schema = await response.json();
 const v = new Validator();
 const errors: { pipeline: string; message: string }[] = [];
 
-const pipelines = globSync("*/pipeline.yaml");
+const pipelines = fs.globSync("*/pipeline.yaml");
 pipelines.forEach((pipeline) => {
   const raw = fs.readFileSync(pipeline, "utf8");
   const parsed = parse(raw);
-  const res = v.validate(parsed, schema);
+  const res = v.validate(parsed, schema, { base: response.url });
 
   if (!res.valid) {
     const firstError = res.errors[0];

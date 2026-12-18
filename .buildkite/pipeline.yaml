@@ -1,13 +1,13 @@
 steps:
   - label: ":npm: Install dependencies"
     key: "deps"
-    command: npm ci
+    command: PUPPETEER_SKIP_DOWNLOAD=true npm ci
     plugins:
       - artifacts#v1.9.3:
           upload: "node_modules"
           compressed: node_modules.tgz
       - docker#v5.9.0:
-          image: "node:21-alpine"
+          image: "node:24-alpine"
 
   - group: "Validate"
     key: "validate"
@@ -29,7 +29,7 @@ steps:
               download: "node_modules"
               compressed: node_modules.tgz
           - docker#v5.9.0:
-              image: "node:21-alpine"
+              image: "node:24-alpine"
               environment:
                 - DATO_API_TOKEN
                 - BUILDKITE_BRANCH
@@ -51,7 +51,7 @@ steps:
         key: "screenshots"
         artifact_paths: "screenshots/*.png"
         command: |
-          npm install
+          npm ci
           npm run captureScreenshots
         plugins:
           - docker-compose:
@@ -87,7 +87,7 @@ steps:
               parameters:
                 DATO_API_TOKEN: /pipelines/buildkite/templates/dato-api-token
           - docker#v5.9.0:
-              image: "node:21-alpine"
+              image: "node:24-alpine"
               environment:
                 - DATO_API_TOKEN
                 - BUILDKITE_BRANCH

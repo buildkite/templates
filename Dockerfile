@@ -1,4 +1,4 @@
-FROM ghcr.io/puppeteer/puppeteer:22.6.2
+FROM ghcr.io/puppeteer/puppeteer:26.3.0
 
 USER root
 
