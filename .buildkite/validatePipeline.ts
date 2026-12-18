@@ -18,7 +18,7 @@ const pipelines = globSync("*/pipeline.yaml");
 pipelines.forEach((pipeline) => {
   const raw = fs.readFileSync(pipeline, "utf8");
   const parsed = parse(raw);
-  const res = v.validate(parsed, schema);
+  const res = v.validate(parsed, schema, { base: response.url });
 
   if (!res.valid) {
     const firstError = res.errors[0];
